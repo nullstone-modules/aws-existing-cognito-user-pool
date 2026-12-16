@@ -24,17 +24,17 @@ output "identity_pool_id" {
 }
 
 output "client_secret_secret_id" {
-  value       = var.client_secret != "" ? aws_secretsmanager_secret.client_secret[0].id : ""
+  value       = nonsensitive(var.client_secret != "") ? aws_secretsmanager_secret.client_secret[0].id : ""
   description = "string ||| The secret id for the AWS secrets manager secret that contains the client_secret for the cognito user pool. Will return an empty string if the parameter is not provided in the inputs."
 }
 
 output "access_key_id_secret_id" {
-  value       = var.access_key_id != "" ? aws_secretsmanager_secret.access_key_id[0].id : ""
+  value       = nonsensitive(var.access_key_id != "") ? aws_secretsmanager_secret.access_key_id[0].id : ""
   description = "string ||| The secret id for the AWS secrets manager secret that contains the access key id for the cognito user pool."
 }
 
 output "secret_access_key_secret_id" {
-  value       = var.secret_access_key != "" ? aws_secretsmanager_secret.secret_access_key[0].id : ""
+  value       = nonsensitive(var.secret_access_key != "") ? aws_secretsmanager_secret.secret_access_key[0].id : ""
   description = "string ||| The secret id for the AWS secrets manager secret for the secret access key for the cognito user pool."
 }
 

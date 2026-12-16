@@ -41,3 +41,20 @@ Provide a value for this variable if the user pool is in another AWS account.
 Leave this blank if the user pool is in this same AWS account.
 EOF
 }
+
+variable "access_role_arn" {
+  type        = string
+  default     = ""
+  nullable    = false
+  description = <<EOF
+The ARN of an existing IAM role that applications assume to access this user pool.
+Provide a value for this variable if the user pool is in another AWS account. The role must be in that account.
+Use this instead of access keys. Both can be set while applications migrate to the role.
+Leave this blank if the user pool is in this same AWS account.
+EOF
+
+  validation {
+    condition     = var.access_role_arn == "" || can(regex("^arn:[^:]+:iam::[0-9]{12}:role/.+$", var.access_role_arn))
+    error_message = "access_role_arn must be blank or an IAM role ARN, e.g. arn:aws:iam::123456789012:role/cognito-access."
+  }
+}

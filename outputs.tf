@@ -37,3 +37,8 @@ output "secret_access_key_secret_id" {
   value       = var.secret_access_key != "" ? aws_secretsmanager_secret.secret_access_key[0].id : ""
   description = "string ||| The secret id for the AWS secrets manager secret for the secret access key for the cognito user pool."
 }
+
+output "access_role_arn" {
+  value       = var.access_role_arn
+  description = "string ||| The ARN of the IAM role that applications assume to access the user pool. Will return an empty string if the parameter is not provided in the inputs."
+}
